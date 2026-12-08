@@ -44,7 +44,7 @@ async function fetchMovies(searchTerm) {
 
 
  const res = await fetch(
-   `http://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
+   `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
  );
  const data = await res.json();
 
