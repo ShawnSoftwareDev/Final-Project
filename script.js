@@ -42,10 +42,15 @@ function showSkeletons() {
 async function fetchMovies(searchTerm) {
  showSkeletons();
 
-
+try {
  const res = await fetch(
    `https://www.omdbapi.com/?apikey=${API_KEY}&s=${searchTerm}`,
  );
+
+if (!res.ok) {
+  throw new Error(`HTTP error! Status: ${res.status}`);
+}
+
  const data = await res.json();
 
 
@@ -59,6 +64,12 @@ async function fetchMovies(searchTerm) {
    moviesGrid.innerHTML = "<p>No movies found.</p>";
    currentMovies = [];
  }
+} catch (error) {
+  console.error("Error fetching movies:", error);
+  resultsInfo.textContent = "Something went wrong.";
+  moviesGrid.innerHTML = "<p>Unable to load movies. Please try again.</p>";
+  currentMovies = [];
+  }
 }
 
 
